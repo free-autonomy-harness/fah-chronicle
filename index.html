@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хроника harness</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 0 3rem; font: 16px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { padding: 1.5rem 1.25rem 1rem; border-bottom: 1px solid #8884; }
+h1 { margin: 0 0 .35rem; font-size: 1.6rem; }
+.meta { margin: 0 0 .9rem; opacity: .75; font-size: .92rem; }
+#q { width: 100%; max-width: 34rem; padding: .55rem .7rem; font-size: 1rem; }
+nav { padding: .9rem 1.25rem; border-bottom: 1px solid #8884; }
+nav ul { margin: 0; padding: 0; list-style: none; }
+nav li { margin: .2rem 0; font-size: .92rem; }
+nav .month { font-weight: 600; margin-right: .5rem; }
+nav .days { opacity: .85; }
+main { padding: 1.25rem; max-width: 62rem; margin: 0 auto; }
+.month-block h2 { margin: 1.8rem 0 .6rem; padding-bottom: .3rem; border-bottom: 1px solid #8884; }
+.day-card { border: 1px solid #8884; border-radius: 10px; padding: .9rem 1.1rem; margin: 0 0 1rem; }
+.day-card h3 { margin: 0 0 .5rem; font-size: 1.12rem; }
+.day-card h4 { margin: .8rem 0 .3rem; font-size: .95rem; opacity: .8; }
+.day-card ul { margin: .2rem 0 .5rem; padding-left: 1.2rem; }
+.day-card .empty { opacity: .6; }
+.counts { display: flex; flex-wrap: wrap; gap: .5rem; margin: .2rem 0 .6rem; font-size: .85rem; }
+.counts span { border: 1px solid #8884; border-radius: 999px; padding: .05rem .6rem; opacity: .8; }
+a { color: inherit; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+<h1>Хроника harness</h1>
+<p class="meta">Дней: 1 · месяцев: 1 · закрытых задач: 0 ·
+вердиктов тест-юзера: 0 · прогонов: 6</p>
+<input id="q" type="search" placeholder="Поиск по дате или тексту…" aria-label="Поиск по хронике">
+</header>
+<nav><ul>
+<li><a class="month" href="#m-2026-12">2026-12</a> <span class="days"><a href="#d-2026-12-08">2026-12-08</a></span></li>
+</ul></nav>
+<main>
+<section class="month-block" id="m-2026-12"><h2>2026-12</h2><article class="day-card" id="d-2026-12-08" data-search="2026-12-08"><h3>2026-12-08</h3><div class="counts"><span>задач: 0</span><span>провалов: 0</span><span>вердиктов: 0</span><span>прогонов: 6</span><span>комментариев: 0</span></div><h4>Прогоны</h4><ul><li><a href="https://github.com/free-autonomy-harness/harness-core/actions/runs/47987249281">47987249281</a> — core / health (success)</li><li><a href="https://github.com/free-autonomy-harness/harness-core/actions/runs/47990948661">47990948661</a> — ci (success)</li><li><a href="https://github.com/free-autonomy-harness/harness-core/actions/runs/47991913689">47991913689</a> — ci (success)</li><li><a href="https://github.com/free-autonomy-harness/harness-core/actions/runs/47995183778">47995183778</a> — ci (success)</li><li><a href="https://github.com/free-autonomy-harness/harness-core/actions/runs/48006940679">48006940679</a> — ci (success)</li><li><a href="https://github.com/free-autonomy-harness/harness-core/actions/runs/48010211040">48010211040</a> — core / chronicle (—)</li></ul></article></section>
+</main>
+<script>
+(function () {
+  var input = document.getElementById("q");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".day-card"));
+  input.addEventListener("input", function () {
+    var query = input.value.trim().toLowerCase();
+    cards.forEach(function (card) {
+      var haystack = (card.getAttribute("data-search") || "") + " " + card.textContent.toLowerCase();
+      card.classList.toggle("hidden", query !== "" && haystack.indexOf(query) === -1);
+    });
+    Array.prototype.slice.call(document.querySelectorAll(".month-block")).forEach(function (block) {
+      var visible = block.querySelectorAll(".day-card:not(.hidden)").length;
+      block.classList.toggle("hidden", visible === 0 && query !== "");
+    });
+  });
+})();
+</script>
+</body>
+</html>
